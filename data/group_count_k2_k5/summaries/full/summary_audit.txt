@@ -1,0 +1,6 @@
+STATUS: All 12000 rows verified; 12 scenario CSVs complete.
+Total MCD successful permutations: 11988000
+Total MCD failed permutations: 0
+Observed failures: 0
+Conditional-on-validity rates require caution if observed fitting fails.
+Unadjusted pointwise Wilson intervals do not establish exact or asymptotic validity.

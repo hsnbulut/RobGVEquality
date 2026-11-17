@@ -1,0 +1,13 @@
+contrast,scenario_first,scenario_second,method,difference,ci_lower,ci_upper,interval,pairing
+orientation p2,R2_A02,R2_A01,mcd,0.008,-0.0043546486343383,0.0204474939068967,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+orientation p5,R2_A05,R2_A04,mcd,-0.0035,-0.0172137982568883,0.010184035454866,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+unbalanced30/60 vs60/60,R2_B01,R2_A05,mcd,-0.0035,-0.0167680720069636,0.00973494233784127,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+unbalanced30/100 vs60/60,R2_B02,R2_A05,mcd,-0.012,-0.0247422647037766,0.000611646305492425,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+unbalanced60/100 vs60/60,R2_B03,R2_A05,mcd,-0.0005,-0.0139481972002623,0.0129436802694662,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+positive M10 vsM5,R2_C02,R2_C01,mcd,0.00600000000000001,-0.00819555169592074,0.0202405666691728,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+positive M15 vsM10,R2_C03,R2_C02,mcd,-0.0025,-0.0169352408306771,0.0119174228646302,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+mixed vspositive epsilon.10,R2_C04,R2_C02,mcd,-0.009,-0.023071054391905,0.00500042674113372,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+bidirectional vspositive epsilon.10,R2_C05,R2_C02,mcd,-0.002,-0.0164627827066446,0.0124486311527113,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+epsilon.20 vs.10 positive,R2_C06,R2_C02,mcd,0.024,0.00819254863940785,0.0399266999696667,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+epsilon.20 vs.10 mixed,R2_C07,R2_C04,mcd,0.028,0.0129725404245839,0.0431971617204565,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired
+epsilon.20 vs.10 bidirectional,R2_C08,R2_C05,mcd,0.022,0.00650410924053567,0.0376144653626025,Pointwise 95% Newcombe unpaired Wilson-component interval; no multiplicity adjustment,Independent scenarios; not paired

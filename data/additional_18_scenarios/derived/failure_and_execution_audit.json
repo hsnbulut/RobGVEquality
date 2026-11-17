@@ -1,0 +1,22 @@
+{
+  "completed_replications": 36000,
+  "all_methods_valid": 36000,
+  "observed_failures": 0,
+  "observed_fit_failures": 0,
+  "successful_permutation_outcomes": 71964000,
+  "failed_permutation_outcomes": 0,
+  "attempted_permutations": 71964000,
+  "group_MCD_fit_calls": 148074000,
+  "strict_equality_excluded": 26,
+  "runtime_seconds": 1296711.941,
+  "runtime_median_seconds": 36.6000000000058,
+  "R_version": [
+    "4.5.2"
+  ],
+  "rrcov_version": [
+    "1.7.7"
+  ],
+  "robustbase_version": [
+    "0.99.7"
+  ]
+}

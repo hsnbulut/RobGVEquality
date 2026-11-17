@@ -1,0 +1,6 @@
+study,valid_observed,observed_failures,permutation_successful,permutation_failed,evidence,observed_failure_rate,permutation_failure_rate
+Main,100000,0,199900000,0,main_audit/failures_and_replications.csv; source error flag and finite-results audit,0.0,0.0
+Coverage,90000,0,179910000,0,Archived task CSV counters and valid-result flags,0.0,0.0
+Additional,36000,0,71964000,0,Archived task CSV counters and valid-result flags,0.0,0.0
+Crab original,1,0,1999,0,source/realdata_execution_receipt.txt; observed finite recorded statistic/p-value,0.0,0.0
+Crab perturbed,1,0,1999,0,source/realdata_execution_receipt.txt; observed finite recorded statistic/p-value,0.0,0.0
