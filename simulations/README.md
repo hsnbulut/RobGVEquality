@@ -1,30 +1,53 @@
-# Simulation code for the count-adjusted MCD permutation test
+# Reproducing the results / Sonuçların yeniden üretilmesi
 
-R packages: robustbase, rrcov, MASS, parallel. Environment variables: `GVW` (absolute path of this folder), `GVM` (output folder with the subfolders `tables` and `figures`, used by `24_tables_adj.R`), `GVNC` (cores).
+R code, seeds and replication-level results for "A Permutation Test for Equality of Generalized Variances with a Count-Adjusted MCD Estimator under Gaussian Models and Separated Rowwise Contamination" (H. Bulut, Ü. Gürlen).
 
-| File | Purpose |
-|---|---|
-| `../gv_perm_test.R` | User function `gv_perm_test()`: A-MCD, companion test, pairwise comparisons |
-| `R/amcd.R` | Fast estimator used in the simulations |
-| `R/17_full.R`, `run_full.sh`, `run_second.sh` | Full study; one file per configuration in `results/full` |
-| `R/23_pairs_adj.R`, `R/25_timing_adj.R` | Pairwise comparisons, computing time |
-| `R/22_realdata.R`, `R/26_realdata_pmcd.R` | Real data (4999 permutations with the user function; reported p-values with 19,999) |
-| `R/27_recheck_p10.R` | Repetition of one configuration with 3000 new data sets |
-| `R/18_limits.R`, `R/19_theory_check.R`, `R/20_limit_table.R` | Constants of the limit theorems and their check |
-| `R/21_test_perm_function.R` | Tests of the user function |
-| `R/24_tables_adj.R` | All tables and the figure, `results/summary_full.csv` |
-| `R/03_new.R`, `R/core.R`, `R/archive_*.R` | Configurations, common functions, code of the earlier study |
+## Türkçe: adım adım
 
-The configurations `center` and shifts `M1`, `M2` are defined in the scripts but are outside the design of the paper. Their result files are not included here; limitation 3 of the paper quotes their highest rates.
+1. R'yi açın ve gerekli paketleri bir kez kurun: `install.packages(c("robustbase", "rrcov", "MASS"))`
+2. RStudio'da `Session > Set Working Directory > Choose Directory` ile bu dosyanın bulunduğu klasörü seçin.
+3. Hızlı kontrol: `source("1_quick_check.R")`. Makaledeki 205 senaryonun her birinden rastgele 20 tekrarı yeniden hesaplar ve her p-değerini kayıtlı CSV ile karşılaştırır. Son tabloda `identical` ile `of` sütunları eşit olmalıdır.
+4. Gerçek veriler: `source("3_real_data.R")`. İkili karşılaştırmalar: `source("4_pairwise.R")`.
+5. Tablolar ve şekil, kayıtlı sonuçlardan: `source("5_tables.R")` ve `source("7_limit_tables.R")`. Çıktılar `tables_new` klasörüne yazılır.
+6. Bütün simülasyonu baştan çalıştırmak için: `source("2_full_study.R")`. Durdurulup yeniden başlatılabilir; kaldığı yerden devam eder.
+7. Bir veri setini CSV olarak görmek için: `source("6_make_data.R")` ve ardından `make_data("contam", "pos_e0.2_M10", 1:5)`.
 
-Seeds are set per replication. Simulated reference tables are written to `cache/` on first use.
+Aynı kurulumda (macOS, Apple M2, R 4.6.1, robustbase 0.99.7) p-değerleri birebir aynı çıkar. Başka bir işletim sistemi, işlemci veya paket sürümünde tek tük küçük farklar görülebilir. Her tekrarın kendi tohumu (seed) vardır. Bu nedenle sonuç çekirdek sayısına bağlı değildir.
 
-`../data/final_R2000_B1999` holds the results of the earlier 50-scenario study. `17_full.R` (family `arch`) and `24_tables_adj.R` read the scenario definitions from it.
+## English
 
-To rebuild all tables and the figure from the stored results, run this in the present folder:
+| Script | What it does | Time |
+|---|---|---|
+| `1_quick_check.R` | reruns 20 random replications of each of the 205 configurations, compares each p-value with the stored one | 18 min |
+| `2_full_study.R` | complete simulation study (303,000 replications), can be interrupted and restarted | roughly 12 to 20 hours |
+| `3_real_data.R` | Section 4, compared with the stored results | 7 min |
+| `4_pairwise.R` | pairwise comparisons, 12,000 replications, compared with the stored results | 1 to 2 min |
+| `5_tables.R` | simulation tables and Figure 1 from the CSV files | 1 min |
+| `6_make_data.R` | writes the simulated observations of chosen replications as CSV | seconds |
+| `7_limit_tables.R` | tables of the limiting level and of the asymptotic efficiency | 1 min |
+| `8_additional_experiments.R` | Supplementary Sections S3 to S5: stored counts, reruns of sampled replications | 8 min |
+| `9_other_checks.R` | variance and drift check, repeated runs for the perturbed crab data, computing times | 4 min |
 
-```sh
-export GVW="$PWD" GVM=/tmp/gv_output
-mkdir -p "$GVM/tables" "$GVM/figures"
-Rscript R/24_tables_adj.R
-```
+Times were measured with 6 cores of an Apple M2. Run all scripts with this folder as working directory. `R/gv_perm_test.R` is the function for users.
+
+**Folders.** `results/`: p-values of every replication, one CSV file per part of the study. `reference_tables/`: simulated reference values. `R/`: functions and designs. All columns are explained in `DATA_DICTIONARY.csv`. Scripts write to `results_new/`, `reference_tables_new/`, `tables_new/` and `raw_data/` and never change the stored files.
+
+**Seeds.** Replication *r* of a configuration calls `set.seed(seed0 + r)`, generates the data and then draws the FastMCD starts and permutations. Results therefore do not depend on the number of cores. The simulated observations themselves (201,550,000 numbers, about 3.6 GB as CSV) are not stored; `6_make_data.R` regenerates them exactly.
+
+**Versions.** The stored results of Sections 3 and 4 were computed with R 4.6.1, robustbase 0.99.7, rrcov 1.7.7 and MASS 7.3.65 on macOS (Apple M2); Supplementary Sections S3 to S5 with R 4.5.2, robustbase 0.99.7 and rrcov 1.7.7 on Linux. 
+
+**Check of reproducibility (23 December 2026).** In an empty folder and without stored reference tables, `1_quick_check.R` recomputed 4100 replications (20 per configuration). All p-values of all tests were identical to the stored ones (differences below 1e-15). The real data analyses and all 12,000 pairwise replications were also identical. For Supplementary Sections S3 to S5, computed originally on Linux with another R version, 75 replications were rerun on macOS: all test statistics agreed (relative rounding differences only), and 72 of 75 permutation p-values were identical; the other three differed by 0.0005, that is, one of 1999 permutations was counted differently.
+
+The same scripts were also run from a clean copy of this repository on Linux (x86_64, R 4.3.3, robustbase 0.99-2), a different system from the one that produced the stored results. The table shows `1_quick_check.R`, 4100 replications:
+
+| Result | Identical | Largest difference |
+|---|---|---|
+| LRT and BMLRT p-values, counts of distant rows | 4100 of 4100 | none beyond rounding |
+| P-MCD p-values | 4094 of 4100 | 0.005 |
+| A-MCD p-values | 4091 of 4100 | 0.005 |
+| MC-P p-values | 3951 of 4100 | 0.0002 |
+| MC-A p-values | 3953 of 4100 | 0.0002 |
+
+No decision at level 0.05 changed. The real data analyses and all pairwise replications were identical. An earlier run with the first 25 replications of 204 configurations gave 5093 of 5100 identical p-values for A-MCD and 5092 of 5100 for P-MCD. There one data set differed more (0.065 for A-MCD, 0.075 for P-MCD, 0.097 for MC-A and 0.103 for MC-P), the other permutation p-values by at most 0.01, and again no decision changed. Such isolated differences can occur on another operating system or processor, because FastMCD may end in a different local solution after rounding.
+
+On Windows R uses one core here, so the quick check and the full study take several times longer.

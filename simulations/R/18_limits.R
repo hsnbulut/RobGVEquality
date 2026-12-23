@@ -1,6 +1,0 @@
-# Limiting rejection rates under separated contamination (adjusted test) and the constants c(gamma,p).
-cgp<-function(g,p,hw=.975){ q<-qchisq(g,p);qw<-qchisq(hw,p);F<-function(x,d)pchisq(x,d); b<-F(q,p+2)/g;bw<-F(qw,p+2)/hw; M<-function(r,x) 2^r*gamma(p/2+r)/gamma(p/2)*F(x,p+2*r); qs<-min(q,qw); d<-q-p*b
- A<-1/(p*hw*bw);D<-dchisq(qw,p)/(p*hw*bw)*(qw^2/p-bw*qw); Vw<-M(2,qw)-(p*bw)^2*hw; Vg<-(M(2,q)-2*q*M(1,q)+q^2*g-g^2*d^2)/(g*b)^2; C<-(M(2,qs)-(q+p*bw)*M(1,qs)+p*bw*q*M(0,qs))/(g*b); p/2*(A^2*Vw+2*A*D*C+D^2*Vg) }
-if(sys.nframe()==0L){ cat("c(.75,p):",sapply(c(2,5,10),function(p) round(cgp(.75,p),3)),"\n"); set.seed(1)
- lim<-function(e,w,p,g=.75,a=.05){ k<-length(w); v<-mapply(function(x) cgp(g/(1-x),p)/(1-x),e); eb<-sum(w*e); vb<-cgp(g/(1-eb),p)/(1-eb); P<-diag(k)-sqrt(w)%o%sqrt(w); l<-eigen(diag(sqrt(v))%*%P%*%diag(sqrt(v)),symmetric=TRUE)$values[1:(k-1)]; x<-vb*qchisq(1-a,k-1); if(k==2) pchisq(x/l,1,lower.tail=FALSE) else mean(matrix(rchisq(2e6*(k-1),1),ncol=k-1)%*%l>x) }
- for(p in c(2,5,10)) for(w in list(c(.5,.5),c(1,1,1)/3,c(.25,.75),c(.75,.25),rep(.2,5))) cat("p",p,"w",round(w,2),"eps1=.05,.1,.15,.2,.24:",round(sapply(c(.05,.1,.15,.2,.24),function(e) lim(c(e,rep(0,length(w)-1)),w,p)),4),"\n") }

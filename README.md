@@ -37,13 +37,12 @@ Both give the same results for the same seed and settings. `alpha` in the packag
 | Path | Content |
 |---|---|
 | `gv_perm_test.R` | The test as a single R function |
-| `simulations/` | Code and replication-level results for the current method; see its README |
-| `lean/` | Lean 4 files for the finite-sample results; see its README for what is and is not verified |
+| `simulations/` | Code, seeds and CSV files with the results of every replication for the current method, and scripts that check their reproducibility; its README has step-by-step instructions in Turkish and English |
 | `code/`, `data/` | Earlier experiments with the usual, fixed consistency factor, described below |
 
 # Earlier experiments with the usual factor
 
-The sections below describe experiments made with the earlier version of the test. It is available as `RobPer_GVTest(..., adjust = FALSE)` in MVTests 2.4.0 and is the default in version 2.3.6 and earlier. The scenario definitions of the 50-scenario study are also used by `simulations/`.
+The sections below describe experiments made with the earlier version of the test. It is available as `RobPer_GVTest(..., adjust = FALSE)` in MVTests 2.4.0 and is the default in version 2.3.6 and earlier. The last three experiments are also given in one CSV file each in `simulations/results/additional/`.
 
 ## Original main simulation and crab example
 
