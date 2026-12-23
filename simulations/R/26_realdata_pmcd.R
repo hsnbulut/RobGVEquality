@@ -1,4 +1,4 @@
 # P-MCD (factor exactly as in covMcd) for the real data, B = 19999 permutations, with the estimator code of the simulations and 500 starts
 W<-Sys.getenv("GVW"); source(file.path(W,"R/core.R")); source(file.path(W,"R/amcd.R")); L<-parse(file.path(W,"R/17_full.R")); for(e in L) if(is.call(e)&&identical(e[[1]],quote(`<-`))&&deparse(e[[2]])%in%c("stdz","one")) eval(e)
-NS<-500L; suppressMessages(library(rrcov)); for(e in parse(file.path(W,"R/05_realdata.R"))[-(1:3)]) if(!grepl("^(out|names\\(out|saveRDS)",deparse(e)[1])) eval(e)
+NS<-500L; suppressMessages(library(rrcov)); for(e in parse(file.path(W,"R/22_realdata.R"))[-(1:3)]) if(!grepl("^(out|names\\(out|saveRDS)",deparse(e)[1])) eval(e)
 z<-readRDS(file.path(W,"results/realdata_adj.rds")); invisible(mclapply(names(sets),function(nm){ s<-sets[[nm]]; X<-lapply(split(as.data.frame(s[[1]]),s[[2]]),as.matrix); set.seed(20261223); r<-one(X,GAMMA0,z[[nm]]$A$cutoff,19999L); k<-length(X); cat(nm,"P-MCD",r[3*k+1],"A-MCD",r[3*k+2],"tau",round(r[1:(3*k)],4),"\n") },mc.cores=2))

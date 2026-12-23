@@ -38,7 +38,6 @@ Both give the same results for the same seed and settings. `alpha` in the packag
 |---|---|
 | `gv_perm_test.R` | The test as a single R function |
 | `simulations/` | Code and replication-level results for the current method; see its README |
-| `lean/` | Lean 4 files for the finite-sample results; see its README for what is and is not verified |
 | `code/`, `data/` | Earlier experiments with the usual, fixed consistency factor, described below |
 
 # Earlier experiments with the usual factor
