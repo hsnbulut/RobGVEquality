@@ -1,8 +1,49 @@
-# MCD-Based Permutation Calibration for Generalized Variance Equality
+# Permutation test for equality of generalized variances with a count-adjusted MCD
 
-**Manuscript:** Bulut, H.; Gürlen, Ü. *MCD-Based Permutation Calibration for Generalized Variance Equality: Gaussian Models and Rowwise Contamination.* Manuscript mathematics-4629376, under revision for *Mathematics* (2026).
+Code and results for a robust test of H0: |Σ1| = ... = |Σk| by H. Bulut and Ü. Gürlen.
 
-This public repository provides the results and reproducibility files for the MCD-based generalized-variance equality procedure. The implementation is supplied in the separate [MVTests](https://github.com/hsnbulut/MVTests) repository (`RobPer_GVTest`).
+The test is a single-stage permutation test based on the reweighted minimum covariance determinant (MCD) estimator. The consistency factor of the MCD is computed for each group, and again in every permuted group, from the number of distant rows. The distant rows are only counted; no observation is deleted.
+
+## Use the test
+
+In R, with the [MVTests](https://github.com/hsnbulut/MVTests) package, version 2.4.0 or later:
+
+```r
+# install.packages("remotes"); remotes::install_github("hsnbulut/MVTests")
+library(MVTests)
+data(crabs, package = "MASS")
+g <- paste0(crabs$sp, crabs$sex)
+keep <- g %in% c("BM", "BF", "OM")
+X <- as.matrix(crabs[keep, c("FL", "RW", "CL", "CW", "BD")])
+
+fit <- RobPer_GVTest(X, g[keep], B = 4999, B.cut = 4999, alpha = 0.75,
+                     companion = TRUE, seed = 20261223)
+summary(fit)
+```
+
+Or with the single file `gv_perm_test.R` of this repository, which needs only the package robustbase:
+
+```r
+source("gv_perm_test.R")
+fit <- gv_perm_test(X, g[keep], B = 4999, Bcut = 4999, gamma = 0.75,
+                    companion = TRUE, seed = 20261223)
+fit$p.value; fit$count; fit$distant; fit$pairs
+```
+
+Both give the same results for the same seed and settings. `alpha` in the package and `gamma` in the file are the MCD coverage, not the significance level. `companion = TRUE` adds a Monte Carlo version of the test and pairwise comparisons, which assume Gaussian data.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| `gv_perm_test.R` | The test as a single R function |
+| `simulations/` | Code and replication-level results for the current method; see its README |
+| `lean/` | Lean 4 files for the finite-sample results; see its README for what is and is not verified |
+| `code/`, `data/` | Earlier experiments with the usual, fixed consistency factor, described below |
+
+# Earlier experiments with the usual factor
+
+The sections below describe experiments made with the earlier version of the test. It is available as `RobPer_GVTest(..., adjust = FALSE)` in MVTests 2.4.0 and is the default in version 2.3.6 and earlier. The scenario definitions of the 50-scenario study are also used by `simulations/`.
 
 ## Original main simulation and crab example
 
@@ -29,15 +70,3 @@ Raw data behind the crab example are distributed by the R package `MASS`, not du
 ```r
 data(crabs, package = "MASS")
 ```
-
-### Install and call the test
-
-```r
-# Install MVTests from GitHub using your usual package-management method.
-library(MVTests)
-fit <- RobPer_GVTest(x = X, group = group, B = 1999, alpha = 0.75, seed = 123)
-fit$statistic
-fit$p.value
-```
-
-The `alpha` argument is MCD coverage rather than test significance level. Theoretical assumptions, finite-sample limitations and failure handling are detailed in the manuscript.
