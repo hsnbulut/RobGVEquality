@@ -1,0 +1,25 @@
+"data","test","p_value"
+"crabs","LRT",0.288210398263799
+"crabs","BMLRT",0.317578149060309
+"crabs","P-MCD",0.46565
+"crabs","A-MCD",0.4679
+"crabs","MC-A",0.4544
+"crabs","A-MCD (4999)",0.4754
+"crabs_perturbed","LRT",2.04126005413101e-08
+"crabs_perturbed","BMLRT",8.12273630249787e-08
+"crabs_perturbed","P-MCD",0.45285
+"crabs_perturbed","A-MCD",0.52555
+"crabs_perturbed","MC-A",0.5254
+"crabs_perturbed","A-MCD (4999)",0.5234
+"hemophilia","LRT",0.0502051866099431
+"hemophilia","BMLRT",0.0584535409623597
+"hemophilia","P-MCD",0.01885
+"hemophilia","A-MCD",0.0083
+"hemophilia","MC-A",0.0198
+"hemophilia","A-MCD (4999)",0.0074
+"diabetes","LRT",3.33960410495976e-23
+"diabetes","BMLRT",1.23158720695261e-20
+"diabetes","P-MCD",5e-05
+"diabetes","A-MCD",5e-05
+"diabetes","MC-A",2e-04
+"diabetes","A-MCD (4999)",2e-04
